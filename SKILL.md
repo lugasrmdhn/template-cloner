@@ -15,6 +15,13 @@ description: >-
 
 ---
 
+## House adaptation — how lugas works
+
+- Prerequisite: `scripts/template_cloner.py` and `scripts/template_factory.py` ship with the AutoClip install, not with this skill repo. If they are missing, stop and say so instead of rewriting them from memory.
+- All work directories live under ~/workspace (this VM's /tmp is a 512 MB tmpfs) — the commands in this skill have been adjusted accordingly; keep it that way.
+- A cloned template is a draft: prove it with a short test render through AutoClip and inspect the frames yourself before calling it done. Templates destined for lugas's channels are re-finished under channel PATEN rules; AutoClip template styling never publishes as-is.
+- Report briefly in Indonesian: slug, verify result, install path.
+
 ## 工作流（5 步闭环）
 
 ### 第 1 步：抽取参考帧与元信息
@@ -22,13 +29,13 @@ description: >-
 用户提供本地参考视频或截图时，先运行抽帧分析脚本：
 
 ```bash
-python scripts/template_cloner.py extract-ref /path/to/reference.mp4 --out /tmp/ref_work --frames 6
+python scripts/template_cloner.py extract-ref /path/to/reference.mp4 --out ~/workspace/template-cloner-work/ref_work --frames 6
 ```
 
 如果用户发的是多张截图：
 
 ```bash
-python scripts/template_cloner.py extract-ref /path/to/shot1.png /path/to/shot2.png --out /tmp/ref_work
+python scripts/template_cloner.py extract-ref /path/to/shot1.png /path/to/shot2.png --out ~/workspace/template-cloner-work/ref_work
 ```
 
 用图像查看工具读取输出的 `contact_sheet.jpg`（或各张 `frame_*.jpg`）和 `reference_brief.json`。
